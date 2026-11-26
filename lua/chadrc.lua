@@ -6,7 +6,7 @@
 local M = {}
 
 M.base46 = {
-	theme = "everforest",
+	theme = require("configs.theme").cached(),
   -- transparency = true,
 	-- hl_override = {
 	-- 	Comment = { italic = true },

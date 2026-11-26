@@ -24,6 +24,28 @@ map("n", "<leader>cP", function()
   print("Copied: " .. path_with_line)
 end, { desc = "Copy file path with line" })
 
+map("n", "<leader>cf", function()
+  local path = vim.fn.expand "%:p"
+  if path == "" or vim.fn.filereadable(path) == 0 then
+    print "No file on disk for this buffer"
+    return
+  end
+  vim.system({
+    "osascript",
+    "-e",
+    "on run argv",
+    "-e",
+    "set the clipboard to (POSIX file (item 1 of argv))",
+    "-e",
+    "end run",
+    path,
+  }, {}, function(res)
+    vim.schedule(function()
+      print(res.code == 0 and ("Copied file: " .. path) or ("Copy failed: " .. res.stderr))
+    end)
+  end)
+end, { desc = "Copy file to clipboard (Finder/Slack)" })
+
 map("n", "<leader>gh", "<cmd>Gitsigns next_hunk<cr>", { desc = "Go to next git hunk" })
 
 -- map("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
